@@ -54,8 +54,38 @@ jobs:
 
       - name: Display container logs
         if: always()
-        run: docker logs bt-diagnosis-ci || true
+        run: |
+          docker logs bt-diagnosis-ci || true
 
       - name: Clean up
         if: always()
-        run: docker rm -f bt-diagnosis-ci || true
+        run: |
+          docker rm -f bt-diagnosis-ci || true
+
+  publish-image:
+    needs: test-and-build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build Docker image
+        run: |
+          docker build -t ghcr.io/asishmothe/bt-fibre-diagnosis:latest .
+
+      - name: Publish Docker image
+        run: |
+          docker push ghcr.io/asishmothe/bt-fibre-diagnosis:latest
