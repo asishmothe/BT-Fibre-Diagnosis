@@ -1,0 +1,103 @@
+/* General website design */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f2f8;
+    color: #333333;
+}
+
+/* BT-inspired purple header */
+header {
+    background-color: #5514b4;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 36px;
+}
+
+/* Main content */
+.container {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px #00000015;
+}
+
+h2 {
+    color: #5514b4;
+}
+
+/* Form labels */
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+/* Input fields */
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+/* Prediction button */
+button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+    background-color: #5514b4;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #3d0e85;
+}
+
+/* Prediction result */
+.result {
+    margin-top: 25px;
+    padding: 20px;
+    background-color: #f0e7ff;
+    border-left: 5px solid #5514b4;
+    border-radius: 6px;
+}
+
+/* Error message */
+.error {
+    color: #b91c1c;
+    font-weight: bold;
+}
+
+/* Website footer */
+footer {
+    background-color: #321064;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+/* Mobile screen support */
+@media (max-width: 700px) {
+    .container {
+        margin: 15px;
+        padding: 20px;
+    }
+}
