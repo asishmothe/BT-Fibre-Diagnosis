@@ -1,6 +1,5 @@
 name: BT Fibre Diagnosis CI-CD
 
-# Trigger the workflow
 on:
   push:
     branches: [main]
@@ -16,31 +15,25 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Download project files
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # Configure Python
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      # Install required libraries
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      # Run automated tests
       - name: Run Pytest
         run: python -m pytest tests -v
 
-      # Build Docker image
       - name: Build Docker image
         run: docker build -t bt-fibre-diagnosis:ci .
 
-      # Start secure Docker container
       - name: Run Docker container
         run: |
           docker run -d \
@@ -52,20 +45,17 @@ jobs:
             -p 127.0.0.1:8085:5000 \
             bt-fibre-diagnosis:ci
 
-      # Verify application availability
-            - name: Test container availability
+      - name: Test container availability
         run: |
           sleep 10
           curl --fail --retry 15 --retry-all-errors \
             --retry-delay 3 --max-time 10 \
             http://127.0.0.1:8085/
 
-      # Display application logs
       - name: Display container logs
         if: always()
         run: docker logs bt-diagnosis-ci || true
 
-      # Remove temporary container
       - name: Clean up
         if: always()
         run: docker rm -f bt-diagnosis-ci || true
